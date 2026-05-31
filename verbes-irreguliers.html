@@ -1,0 +1,938 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verbes Irréguliers Anglais</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0a1628;
+            --gold: #c9a84c;
+            --gold-light: #f0d080;
+            --cream: #faf7f0;
+            --rose: #d4547a;
+            --sage: #4a7c6f;
+            --card: #ffffff;
+            --shadow: rgba(10,22,40,0.10);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--cream);
+            color: var(--navy);
+            min-height: 100vh;
+        }
+
+        /* HEADER */
+        header {
+            background: var(--navy);
+            padding: 32px 20px 28px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 24px rgba(10,22,40,0.25);
+        }
+
+        header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2em;
+            color: var(--gold);
+            letter-spacing: 0.02em;
+            line-height: 1.1;
+        }
+
+        header p {
+            color: rgba(255,255,255,0.6);
+            font-size: 0.85em;
+            margin-top: 6px;
+            letter-spacing: 0.04em;
+        }
+
+        .flag { font-size: 1.3em; margin-right: 8px; }
+
+        /* COUNTER */
+        .counter {
+            display: inline-block;
+            background: rgba(201,168,76,0.15);
+            border: 1px solid rgba(201,168,76,0.35);
+            color: var(--gold-light);
+            border-radius: 20px;
+            padding: 3px 14px;
+            font-size: 0.78em;
+            margin-top: 10px;
+            letter-spacing: 0.06em;
+            font-weight: 600;
+        }
+
+        /* SEARCH */
+        .search-wrap {
+            max-width: 700px;
+            margin: 22px auto 0;
+            padding: 0 16px;
+        }
+
+        .search-wrap input {
+            width: 100%;
+            padding: 12px 18px;
+            border-radius: 40px;
+            border: 2px solid #e0d9cc;
+            background: #fff;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.97em;
+            color: var(--navy);
+            outline: none;
+            transition: border 0.2s;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .search-wrap input:focus {
+            border-color: var(--gold);
+        }
+
+        .search-wrap input::placeholder { color: #bbb; }
+
+        /* GRID */
+        .container {
+            padding: 18px 14px 40px;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .verb-card {
+            background: var(--card);
+            border-radius: 14px;
+            padding: 16px 18px;
+            margin-bottom: 11px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            box-shadow: 0 2px 10px var(--shadow);
+            border: 1px solid #ede9df;
+            transition: box-shadow 0.18s, transform 0.18s;
+            animation: fadeUp 0.35s ease both;
+        }
+
+        .verb-card:hover {
+            box-shadow: 0 6px 22px rgba(10,22,40,0.13);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(12px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        .verb-info { flex: 1; min-width: 0; }
+
+        .base {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.25em;
+            color: var(--navy);
+            display: block;
+            font-weight: 700;
+        }
+
+        .phonetic {
+            font-family: 'DM Sans', monospace;
+            color: var(--sage);
+            font-size: 0.8em;
+            font-weight: 500;
+            margin-left: 6px;
+        }
+
+        .past {
+            display: block;
+            font-size: 0.88em;
+            color: var(--rose);
+            font-weight: 600;
+            margin-top: 3px;
+        }
+
+        .translation {
+            display: block;
+            font-size: 0.83em;
+            color: #8a7e6e;
+            font-style: italic;
+            margin-top: 2px;
+        }
+
+        /* AUDIO */
+        .audio-player { flex-shrink: 0; }
+
+        audio {
+            width: 130px;
+            height: 32px;
+            accent-color: var(--gold);
+        }
+
+        /* NO RESULTS */
+        .no-results {
+            text-align: center;
+            color: #bbb;
+            padding: 40px 0;
+            font-size: 1em;
+            display: none;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 18px;
+            color: #bbb;
+            font-size: 0.78em;
+            letter-spacing: 0.04em;
+        }
+
+        @media (max-width: 500px) {
+            header h1 { font-size: 1.4em; }
+            audio { width: 100px; }
+            .base { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1><span class="flag">🇬🇧</span>Verbes Irréguliers</h1>
+    <p>Forme de base · Simple Past · Traduction</p>
+    <span class="counter" id="counter">53 verbes</span>
+</header>
+
+<div class="search-wrap">
+    <input type="text" id="search" placeholder="Chercher un verbe… (ex: go, aller, went)" autocomplete="off">
+</div>
+
+<div class="container" id="verbList">
+
+    <div class="verb-card" data-search="be was were être">
+        <div class="verb-info">
+            <span class="base">be <small class="phonetic">/wɒz/, /wɜː/</small></span>
+            <span class="past">Simple Past : was / were</span>
+            <span class="translation">être</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/be.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="become became devenir">
+        <div class="verb-info">
+            <span class="base">become <small class="phonetic">/bɪˈkeɪm/</small></span>
+            <span class="past">Simple Past : became</span>
+            <span class="translation">devenir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/become.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="begin began commencer">
+        <div class="verb-info">
+            <span class="base">begin <small class="phonetic">/bɪˈgæn/</small></span>
+            <span class="past">Simple Past : began</span>
+            <span class="translation">commencer</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/begin.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="break broke casser">
+        <div class="verb-info">
+            <span class="base">break <small class="phonetic">/brəʊk/</small></span>
+            <span class="past">Simple Past : broke</span>
+            <span class="translation">casser</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/break.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="bring brought apporter">
+        <div class="verb-info">
+            <span class="base">bring <small class="phonetic">/brɔːt/</small></span>
+            <span class="past">Simple Past : brought</span>
+            <span class="translation">apporter</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/bring.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="build built construire">
+        <div class="verb-info">
+            <span class="base">build <small class="phonetic">/bɪlt/</small></span>
+            <span class="past">Simple Past : built</span>
+            <span class="translation">construire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/build.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="buy bought acheter">
+        <div class="verb-info">
+            <span class="base">buy <small class="phonetic">/bɔːt/</small></span>
+            <span class="past">Simple Past : bought</span>
+            <span class="translation">acheter</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/buy.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="can could pouvoir">
+        <div class="verb-info">
+            <span class="base">can <small class="phonetic">/kʊd/</small></span>
+            <span class="past">Simple Past : could</span>
+            <span class="translation">pouvoir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/can.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="catch caught attraper">
+        <div class="verb-info">
+            <span class="base">catch <small class="phonetic">/kɔːt/</small></span>
+            <span class="past">Simple Past : caught</span>
+            <span class="translation">attraper</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/catch.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="come came venir">
+        <div class="verb-info">
+            <span class="base">come <small class="phonetic">/keɪm/</small></span>
+            <span class="past">Simple Past : came</span>
+            <span class="translation">venir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/come.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="cost cost coûter">
+        <div class="verb-info">
+            <span class="base">cost <small class="phonetic">/kɒst/</small></span>
+            <span class="past">Simple Past : cost</span>
+            <span class="translation">coûter</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/cost.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="do did faire">
+        <div class="verb-info">
+            <span class="base">do <small class="phonetic">/dɪd/</small></span>
+            <span class="past">Simple Past : did</span>
+            <span class="translation">faire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/do.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="drink drank boire">
+        <div class="verb-info">
+            <span class="base">drink <small class="phonetic">/dræŋk/</small></span>
+            <span class="past">Simple Past : drank</span>
+            <span class="translation">boire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/drink.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="drive drove conduire">
+        <div class="verb-info">
+            <span class="base">drive <small class="phonetic">/drəʊv/</small></span>
+            <span class="past">Simple Past : drove</span>
+            <span class="translation">conduire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/drive.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="eat ate manger">
+        <div class="verb-info">
+            <span class="base">eat <small class="phonetic">/eɪt/</small></span>
+            <span class="past">Simple Past : ate</span>
+            <span class="translation">manger</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/eat.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="fall fell tomber">
+        <div class="verb-info">
+            <span class="base">fall <small class="phonetic">/fel/</small></span>
+            <span class="past">Simple Past : fell</span>
+            <span class="translation">tomber</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/fall.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="feel felt ressentir sentir">
+        <div class="verb-info">
+            <span class="base">feel <small class="phonetic">/felt/</small></span>
+            <span class="past">Simple Past : felt</span>
+            <span class="translation">ressentir, sentir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/feel.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="find found trouver">
+        <div class="verb-info">
+            <span class="base">find <small class="phonetic">/faʊnd/</small></span>
+            <span class="past">Simple Past : found</span>
+            <span class="translation">trouver</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/find.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="fly flew voler">
+        <div class="verb-info">
+            <span class="base">fly <small class="phonetic">/fluː/</small></span>
+            <span class="past">Simple Past : flew</span>
+            <span class="translation">voler</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/fly.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="forget forgot oublier">
+        <div class="verb-info">
+            <span class="base">forget <small class="phonetic">/fəˈgɒt/</small></span>
+            <span class="past">Simple Past : forgot</span>
+            <span class="translation">oublier</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/forget.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="get got obtenir recevoir">
+        <div class="verb-info">
+            <span class="base">get <small class="phonetic">/gɒt/</small></span>
+            <span class="past">Simple Past : got</span>
+            <span class="translation">obtenir, recevoir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/get.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="give gave donner">
+        <div class="verb-info">
+            <span class="base">give <small class="phonetic">/geɪv/</small></span>
+            <span class="past">Simple Past : gave</span>
+            <span class="translation">donner</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/give.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="go went aller">
+        <div class="verb-info">
+            <span class="base">go <small class="phonetic">/went/</small></span>
+            <span class="past">Simple Past : went</span>
+            <span class="translation">aller</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/go.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="have had avoir">
+        <div class="verb-info">
+            <span class="base">have <small class="phonetic">/hæd/</small></span>
+            <span class="past">Simple Past : had</span>
+            <span class="translation">avoir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/have.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="hear heard entendre">
+        <div class="verb-info">
+            <span class="base">hear <small class="phonetic">/hɜːd/</small></span>
+            <span class="past">Simple Past : heard</span>
+            <span class="translation">entendre</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/hear.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="know knew savoir connaître">
+        <div class="verb-info">
+            <span class="base">know <small class="phonetic">/njuː/</small></span>
+            <span class="past">Simple Past : knew</span>
+            <span class="translation">savoir, connaître</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/know.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="leave left partir laisser">
+        <div class="verb-info">
+            <span class="base">leave <small class="phonetic">/left/</small></span>
+            <span class="past">Simple Past : left</span>
+            <span class="translation">partir, laisser</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/leave.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="lose lost perdre">
+        <div class="verb-info">
+            <span class="base">lose <small class="phonetic">/lɒst/</small></span>
+            <span class="past">Simple Past : lost</span>
+            <span class="translation">perdre</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/lose.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="make made fabriquer faire">
+        <div class="verb-info">
+            <span class="base">make <small class="phonetic">/meɪd/</small></span>
+            <span class="past">Simple Past : made</span>
+            <span class="translation">fabriquer, faire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/make.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="meet met rencontrer">
+        <div class="verb-info">
+            <span class="base">meet <small class="phonetic">/met/</small></span>
+            <span class="past">Simple Past : met</span>
+            <span class="translation">rencontrer</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/meet.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="pay paid payer">
+        <div class="verb-info">
+            <span class="base">pay <small class="phonetic">/peɪd/</small></span>
+            <span class="past">Simple Past : paid</span>
+            <span class="translation">payer</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/pay.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="put put mettre">
+        <div class="verb-info">
+            <span class="base">put <small class="phonetic">/pʊt/</small></span>
+            <span class="past">Simple Past : put</span>
+            <span class="translation">mettre</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/put.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="read read lire">
+        <div class="verb-info">
+            <span class="base">read <small class="phonetic">/red/</small></span>
+            <span class="past">Simple Past : read</span>
+            <span class="translation">lire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/read.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="run ran courir">
+        <div class="verb-info">
+            <span class="base">run <small class="phonetic">/ræn/</small></span>
+            <span class="past">Simple Past : ran</span>
+            <span class="translation">courir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/run.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="say said dire">
+        <div class="verb-info">
+            <span class="base">say <small class="phonetic">/sed/</small></span>
+            <span class="past">Simple Past : said</span>
+            <span class="translation">dire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/say.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="see saw voir">
+        <div class="verb-info">
+            <span class="base">see <small class="phonetic">/sɔː/</small></span>
+            <span class="past">Simple Past : saw</span>
+            <span class="translation">voir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/see.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="send sent envoyer">
+        <div class="verb-info">
+            <span class="base">send <small class="phonetic">/sent/</small></span>
+            <span class="past">Simple Past : sent</span>
+            <span class="translation">envoyer</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/send.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="sing sang chanter">
+        <div class="verb-info">
+            <span class="base">sing <small class="phonetic">/sæŋ/</small></span>
+            <span class="past">Simple Past : sang</span>
+            <span class="translation">chanter</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/sing.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="sit sat asseoir">
+        <div class="verb-info">
+            <span class="base">sit <small class="phonetic">/sæt/</small></span>
+            <span class="past">Simple Past : sat</span>
+            <span class="translation">s'asseoir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/sit.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="sleep slept dormir">
+        <div class="verb-info">
+            <span class="base">sleep <small class="phonetic">/slept/</small></span>
+            <span class="past">Simple Past : slept</span>
+            <span class="translation">dormir</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/sleep.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="speak spoke parler">
+        <div class="verb-info">
+            <span class="base">speak <small class="phonetic">/spəʊk/</small></span>
+            <span class="past">Simple Past : spoke</span>
+            <span class="translation">parler</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/speak.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="spend spent dépenser">
+        <div class="verb-info">
+            <span class="base">spend <small class="phonetic">/spent/</small></span>
+            <span class="past">Simple Past : spent</span>
+            <span class="translation">dépenser</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/spend.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="stand stood debout tenir">
+        <div class="verb-info">
+            <span class="base">stand <small class="phonetic">/stʊd/</small></span>
+            <span class="past">Simple Past : stood</span>
+            <span class="translation">se tenir debout</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/stand.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="swim swam nager">
+        <div class="verb-info">
+            <span class="base">swim <small class="phonetic">/swæm/</small></span>
+            <span class="past">Simple Past : swam</span>
+            <span class="translation">nager</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/swim.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="teach taught enseigner">
+        <div class="verb-info">
+            <span class="base">teach <small class="phonetic">/tɔːt/</small></span>
+            <span class="past">Simple Past : taught</span>
+            <span class="translation">enseigner</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/teach.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="take took prendre">
+        <div class="verb-info">
+            <span class="base">take <small class="phonetic">/tʊk/</small></span>
+            <span class="past">Simple Past : took</span>
+            <span class="translation">prendre</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/take.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="tell told dire raconter">
+        <div class="verb-info">
+            <span class="base">tell <small class="phonetic">/təʊld/</small></span>
+            <span class="past">Simple Past : told</span>
+            <span class="translation">dire, raconter</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/tell.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="think thought penser">
+        <div class="verb-info">
+            <span class="base">think <small class="phonetic">/θɔːt/</small></span>
+            <span class="past">Simple Past : thought</span>
+            <span class="translation">penser</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/think.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="understand understood comprendre">
+        <div class="verb-info">
+            <span class="base">understand <small class="phonetic">/ˌʌndəˈstʊd/</small></span>
+            <span class="past">Simple Past : understood</span>
+            <span class="translation">comprendre</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/understand.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="wake woke réveiller">
+        <div class="verb-info">
+            <span class="base">wake <small class="phonetic">/wəʊk/</small></span>
+            <span class="past">Simple Past : woke</span>
+            <span class="translation">se réveiller</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/wake.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="wear wore porter">
+        <div class="verb-info">
+            <span class="base">wear <small class="phonetic">/wɔː/</small></span>
+            <span class="past">Simple Past : wore</span>
+            <span class="translation">porter</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/wear.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="win won gagner">
+        <div class="verb-info">
+            <span class="base">win <small class="phonetic">/wʌn/</small></span>
+            <span class="past">Simple Past : won</span>
+            <span class="translation">gagner</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/win.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <div class="verb-card" data-search="write wrote écrire">
+        <div class="verb-info">
+            <span class="base">write <small class="phonetic">/rəʊt/</small></span>
+            <span class="past">Simple Past : wrote</span>
+            <span class="translation">écrire</span>
+        </div>
+        <div class="audio-player">
+            <audio controls preload="metadata">
+                <source src="https://xmamadou11.github.io/verbes/write.mp3" type="audio/mpeg">
+            </audio>
+        </div>
+    </div>
+
+    <p class="no-results" id="noResults">Aucun verbe trouvé.</p>
+</div>
+
+<footer>53 verbes irréguliers · Anglais–Français</footer>
+
+<script>
+    const searchInput = document.getElementById('search');
+    const cards = document.querySelectorAll('.verb-card');
+    const noResults = document.getElementById('noResults');
+    const counter = document.getElementById('counter');
+    const audios = document.querySelectorAll('audio');
+
+    // Search filter
+    searchInput.addEventListener('input', () => {
+        const q = searchInput.value.toLowerCase().trim();
+        let visible = 0;
+        cards.forEach(card => {
+            const text = card.getAttribute('data-search').toLowerCase();
+            const show = !q || text.includes(q);
+            card.style.display = show ? 'flex' : 'none';
+            if (show) visible++;
+        });
+        noResults.style.display = visible === 0 ? 'block' : 'none';
+        counter.textContent = visible + (visible === 1 ? ' verbe' : ' verbes');
+    });
+
+    // One audio at a time
+    audios.forEach(audio => {
+        audio.addEventListener('play', () => {
+            audios.forEach(other => {
+                if (other !== audio) { other.pause(); other.currentTime = 0; }
+            });
+        });
+    });
+</script>
+
+</body>
+</html>
